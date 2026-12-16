@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#110D0C" />
+  <title>Cena de Fin de Año 2026 · Postventa SINSA &amp; Parrilla Volcánica</title>
+  <meta name="description" content="Invitación oficial para las 19 personas invitadas de Centro de Servicios y Maestros · SINSA Servicio Postventa. Elige tu plato y confirma tu asistencia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_NI" />
+  <meta property="og:title" content="Cena de Fin de Año 2026 · Postventa SINSA" />
+  <meta property="og:description" content="Viernes 18 de diciembre · 7:00 p. m. · Parrilla Volcánica. Elige tu menú y confirma tu asistencia." />
+  <meta property="og:image" content="assets/hero-parrilla.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand-mark" aria-label="Inicio">
+        <span class="brand-dot"></span>
+        <span>SINSA · Postventa</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones principales">
+        <a href="#homenaje">Mensaje</a>
+        <a href="#carta">La Carta</a>
+        <a href="#confirmar">Confirmar</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="capacity-pill" id="capacityPill" title="Personas confirmadas">
+          <strong id="confirmedCount">0</strong> / 19 personas
+        </span>
+        <button type="button" class="btn-icon" id="musicBtn" aria-pressed="false" title="Música ambiental de cena">
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="musicLabel">♫ Música</span>
+        </button>
+        <button type="button" class="btn-organizer" id="openOrganizerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Organizador</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACT I: Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-media">
+      <img src="assets/hero-parrilla.jpg" alt="Mesa de gala iluminada con velas en Parrilla Volcánica" class="hero-img" />
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-content container">
+      <div class="crest reveal" aria-hidden="true">
+        <svg width="160" height="54" viewBox="0 0 200 70" fill="none">
+          <path d="M18 48 Q56 50 84 30" stroke="#E6BC6B" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M32 48 Q16 44 12 34 Q27 36 32 48Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M50 44 Q35 37 36 25 Q49 32 50 44Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M68 38 Q56 30 60 17 Q70 26 68 38Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M182 48 Q144 50 116 30" stroke="#E6BC6B" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M168 48 Q184 44 188 34 Q173 36 168 48Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M150 44 Q165 37 164 25 Q151 32 150 44Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M132 38 Q144 30 140 17 Q130 26 132 38Z" stroke="#E6BC6B" stroke-width="1.2"/>
+          <path d="M100 6 L104 24 L117 28 L104 32 L100 50 L96 32 L83 28 L96 24 Z" fill="#E6BC6B"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow reveal">SINSA · Servicio Postventa · Centro de Servicios y Maestros</p>
+      <h1 class="hero-title reveal">Cena de <em>Fin de Año</em></h1>
+      <p class="hero-subtitle reveal">
+        Una noche para agradecer la entrega de todo nuestro equipo de Servicio Posventa —<strong>Centro de Servicios</strong> y <strong>Maestros</strong>— y celebrar juntos alrededor del fuego de <strong>Parrilla Volcánica</strong>.
+      </p>
+
+      <div class="event-meta-grid reveal">
+        <div class="meta-chip">
+          <span class="meta-label">Fecha</span>
+          <strong>Viernes 18 de diciembre, 2026</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Hora</span>
+          <strong>7:00 p. m.</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Lugar</span>
+          <strong>Parrilla Volcánica · Las Colinas</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Invitación Especial</span>
+          <strong>19 Personas · Paquete Plus</strong>
+        </div>
+      </div>
+
+      <div class="hero-ctas reveal">
+        <a href="#carta" class="btn-primary">Explorar menú y elegir mi plato</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.0920633%2C-86.2271305" target="_blank" rel="noopener noreferrer" class="btn-ghost" title="3ra Entrada a Las Colinas, 2.5 c. al Este, Managua">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cómo llegar (Las Colinas)
+        </a>
+      </div>
+    </div>
+
+    <a href="#homenaje" class="scroll-cue" aria-label="Desplazar hacia el mensaje">
+      <span>Descubre la velada</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <main>
+    <!-- ACT II: Emotional Tribute -->
+    <section class="tribute-section container reveal" id="homenaje">
+      <div class="tribute-card">
+        <div class="tribute-copy">
+          <span class="section-kicker">Gratitud y Orgullo 2026</span>
+          <h2>Gracias, equipo de Servicio Posventa</h2>
+          <p class="lead-quote">
+            “En cada reclamo atendido con empatía, cada diagnóstico certero, cada reparación y venta de repuesto en <strong>Centro de Servicios</strong>, y en cada <strong>instalación</strong> y <strong>proyecto</strong> ejecutado por <strong>Maestros</strong>, vive la entrega de un solo gran equipo.”
+          </p>
+          <div class="toast-line">
+            <span class="gold-rule"></span>
+            <p class="wish-text">Recibamos el 2027 con ánimo y convicción para alcanzar nuevos retos y metas, impulsados por el crecimiento, la adaptabilidad, el espíritu de servir y el liderazgo que nos une.</p>
+          </div>
+          <div class="how-it-works">
+            <div class="step-mini"><span>1</span> Elige tu plato y preparación</div>
+            <div class="step-mini"><span>2</span> Confirma tu asistencia</div>
+            <div class="step-mini"><span>3</span> Descubre tu sorpresa de cierre</div>
+          </div>
+        </div>
+        <div class="tribute-visual">
+          <figure class="platter-frame">
+            <img src="assets/gourmet-platter.jpg" alt="Corte gourmet de res a la parrilla con mantequilla de ajo y salsa en Parrilla Volcánica" loading="lazy" />
+            <figcaption>Parrilla Volcánica · Corte Gourmet a la Brasa · Paquete Plus</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: Interactive Menu -->
+    <section class="menu-section container" id="carta">
+      <div class="section-header reveal">
+        <span class="section-kicker">Parrilla Volcánica · Paquete Plus</span>
+        <h2>Elige tu experiencia gastronómica</h2>
+        <p class="section-sub">
+          Selecciona un plato principal y elige tu salsa, preparación o segundo corte. Tu elección se enviará con anticipación al restaurante para que disfrutemos la cena sin esperas.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="menu-tabs" role="tablist" aria-label="Categorías del menú">
+        <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Toda la carta (14)</button>
+        <button type="button" class="tab-btn" data-filter="gourmet" role="tab" aria-selected="false">Platos Gourmet (7)</button>
+        <button type="button" class="tab-btn" data-filter="duo" role="tab" aria-selected="false">Platos con 2 Steaks (5)</button>
+        <button type="button" class="tab-btn" data-filter="house" role="tab" aria-selected="false">Pollo y Cerdo 20 oz (2)</button>
+      </div>
+
+      <!-- Menu Cards Container -->
+      <div id="menuContainer" class="menu-groups"></div>
+
+      <!-- Group Sides & Drinks Card -->
+      <div class="included-grid reveal">
+        <div class="parchment-panel">
+          <span class="panel-badge">Incluido para todos los platos</span>
+          <h3>Acompañamientos del grupo</h3>
+          <p class="panel-note">Según las políticas de Parrilla Volcánica, se define una opción de cada grupo para servir en todos los platos:</p>
+          <ul class="sides-list" id="sidesDisplayList"></ul>
+        </div>
+
+        <div class="parchment-panel">
+          <span class="panel-badge">Bebidas · Directo con el mesero</span>
+          <h3>Elige tu bebida en la mesa</h3>
+          <div class="drink-options-info">
+            <div class="drink-box">
+              <strong>Opción Sin Alcohol (2 por persona)</strong>
+              <p>Jugos naturales o gaseosas: Jamaica, Tamarindo, Limonada, Té natural o Té artificial.</p>
+            </div>
+            <div class="drink-box">
+              <strong>Opción Con Alcohol (1 por persona)</strong>
+              <p>1 Cerveza Nacional o 1 Seltzer. <em>Servicio de barra disponible hasta las 9:00 p. m.</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venue Policies & GPS Verification -->
+      <details class="policies-accordion reveal">
+        <summary>Políticas del restaurante y ubicación exacta (Parrilla Volcánica Las Colinas)</summary>
+        <div class="policies-body">
+          <ul>
+            <li><strong>Ubicación GPS verificada:</strong> 3ra Entrada a Las Colinas, 2.5 cuadras al Este, Managua (<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.0920633%2C-86.2271305" target="_blank" rel="noopener noreferrer" style="color:#f7da96">Abrir ruta en Google Maps</a>).</li>
+            <li><strong>Vestimenta:</strong> El restaurante recomienda vestimenta formal o semi-formal; ven cómodo y listo para celebrar.</li>
+            <li><strong>Ambiente libre de humo:</strong> No está permitido fumar cigarros, puros, vapeadores ni similares en ninguna área, incluyendo terrazas y espacios abiertos.</li>
+            <li><strong>Mascotas:</strong> Por respeto a todos los comensales, no se permite el ingreso de mascotas.</li>
+            <li><strong>Consumo responsable:</strong> El servicio de bebidas alcohólicas es supervisado y la barra cierra a las 9:00 p. m.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT IV: Confirmation + Surprise Reveal -->
+    <section class="confirm-section container" id="confirmar">
+      <div class="confirm-shell reveal">
+        <div class="confirm-form-col">
+          <span class="section-kicker">Paso Final · Cupo de 19 personas</span>
+          <h2>Confirma tu asistencia y plato</h2>
+
+          <div class="selected-preview" id="selectedPreview">
+            <span class="preview-label">Plato seleccionado</span>
+            <strong id="previewDishText">Aún no has seleccionado un plato de la carta</strong>
+            <a href="#carta" class="preview-link" id="previewLink">Elegir plato ↑</a>
+          </div>
+
+          <form id="confirmForm" novalidate>
+            <div class="form-stack">
+              <div class="field">
+                <label for="guestName">Nombre y apellido *</label>
+                <input type="text" id="guestName" required maxlength="85" autocomplete="name" placeholder="Escribe tu nombre y apellido" />
+              </div>
+              <div class="field">
+                <label for="guestNotes">Alergias o indicaciones especiales (opcional)</label>
+                <input type="text" id="guestNotes" maxlength="160" placeholder="Alergias o indicaciones alimentarias" />
+              </div>
+            </div>
+
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+                Confirmar mi asistencia y plato
+              </button>
+              <button type="button" class="btn-secondary hidden" id="confirmUpdateBtn">
+                Actualizar mi plato manteniendo mi número
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Keepsake Pass Stage (Mentioning the Raffle at the End!) -->
+        <div class="ticket-stage" id="ticketStage">
+          <div class="ticket-idle" id="ticketIdle">
+            <div class="ticket-emblem">★</div>
+            <h3>Tu Pase de Invitado</h3>
+            <p>
+              Al confirmar tu asistencia y elección de plato, recibirás tu pase oficial de la velada y, como cierre especial, un <strong>número único del 01 al 19</strong> para participar en nuestra rifa de fin de año.
+            </p>
+            <div class="pool-badge">
+              Lugares disponibles: <strong id="availableNumbersCount">19</strong> de 19 personas
+            </div>
+          </div>
+
+          <div class="ticket-active hidden" id="ticketActive" aria-live="polite">
+            <div class="golden-ticket" id="goldenTicket">
+              <div class="ticket-top">
+                <span>PASE OFICIAL · CENA Y RIFA POSTVENTA 2026</span>
+                <span class="ticket-team">19 INVITADOS</span>
+              </div>
+              <div class="ticket-number-wrap">
+                <span class="ticket-hash">TU NÚMERO DE RIFA</span>
+                <div class="ticket-number" id="ticketNumberDisplay">--</div>
+              </div>
+              <div class="ticket-details">
+                <div class="ticket-guest" id="ticketGuestName">—</div>
+                <div class="ticket-dish" id="ticketDishText">—</div>
+                <div class="ticket-when">Viernes 18 dic · 7:00 p. m. · Parrilla Volcánica</div>
+              </div>
+            </div>
+            <div class="ticket-actions">
+              <button type="button" class="btn-ghost-sm" id="printTicketBtn">Imprimir / Guardar pase</button>
+              <button type="button" class="btn-ghost-sm" id="newGuestBtn">Registrar otra persona</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Selection Bar -->
+  <div class="sticky-dock hidden" id="stickyDock" aria-live="polite">
+    <div class="sticky-dock-inner">
+      <div class="dock-info">
+        <span class="dock-eyebrow">Tu selección actual</span>
+        <strong id="dockDishText">—</strong>
+      </div>
+      <a href="#confirmar" class="btn-primary btn-sm">Confirmar mi plato ↓</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SINSA · Servicio Postventa</strong> — Centro de Servicios y Maestros · Fin de Año 2026
+      </div>
+      <div class="footer-links">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.0920633%2C-86.2271305" target="_blank" rel="noopener noreferrer">Cómo llegar (Parrilla Volcánica)</a>
+        <span>·</span>
+        <button type="button" class="link-btn" id="footerOrganizerBtn">Acceso Organizador (Clave)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Surprise Animated Raffle Number Reveal Modal (for Guest after Confirmation) -->
+  <div class="modal-backdrop hidden" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="surprise-card">
+      <span class="section-kicker">¡Asistencia Confirmada!</span>
+      <h2 id="surpriseTitle">Tu sorpresa de Fin de Año</h2>
+      <p class="surprise-sub" id="surpriseSub">Preparando tu número personal para la rifa de la velada...</p>
+
+      <div class="surprise-orb-wrap">
+        <div class="surprise-ring"></div>
+        <div class="surprise-orb" id="surpriseOrb">
+          <span id="surpriseNumber">--</span>
+        </div>
+      </div>
+
+      <div class="surprise-guest-info">
+        <strong id="surpriseGuestName">—</strong>
+        <span id="surpriseDishInfo">—</span>
+      </div>
+
+      <p class="surprise-note">
+        Este número es único e irrepetible entre las 19 personas invitadas. ¡Con él participarás en la rifa durante nuestra cena!
+      </p>
+
+      <button type="button" class="btn-primary" id="closeSurpriseBtn">Ver mi pase oficial</button>
+    </div>
+  </div>
+
+  <!-- Organizer Passcode Gate Modal -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-card">
+      <button type="button" class="modal-close pin-close" id="closePinBtn" aria-label="Cerrar">&times;</button>
+      <span class="section-kicker">Área Privada</span>
+      <h2 id="pinTitle">Acceso Organizador</h2>
+      <p class="pin-desc">Ingresa la clave para acceder al tablero de rifa (1–19), la tómbola en vivo y la descarga de Excel.</p>
+      <form id="pinForm">
+        <div class="field">
+          <label for="pinInput">Clave de acceso</label>
+          <input type="password" id="pinInput" required autocomplete="off" placeholder="Ingresa la clave" />
+        </div>
+        <div id="pinFeedback" class="form-feedback" role="status"></div>
+        <button type="submit" class="btn-primary btn-submit">Desbloquear panel y rifa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Organizer & Private Raffle Modal -->
+  <div class="modal-backdrop hidden" id="organizerModal" role="dialog" aria-modal="true" aria-labelledby="organizerTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">Solo Organizador · Rifa 1–19 &amp; Restaurante</span>
+          <h2 id="organizerTitle">Panel del Organizador</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeOrganizerBtn" aria-label="Cerrar panel">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="sync-banner" id="syncBanner">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Verificando conexión...</span>
+        </div>
+
+        <!-- Organizer Tabs: Lista & Excel vs Rifa en Vivo -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="excelTab">Lista y Excel (.xlsx)</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="raffleTab">Juego de Rifa (1–19) y Tómbola</button>
+        </div>
+
+        <!-- TAB 1: Excel & Roster -->
+        <div id="excelTab" class="admin-tab-panel">
+          <div class="excel-hero-box">
+            <div>
+              <h3>Exportar lista oficial para Parrilla Volcánica y Rifa</h3>
+              <p>
+                Descarga un archivo <strong>.xlsx</strong> con 3 hojas: <em>Lista Personas y Rifa</em>, <em>Resumen Restaurante</em> y <em>Control Rifa 1-19</em>.
+              </p>
+            </div>
+            <button type="button" class="btn-excel" id="downloadExcelBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar Excel (.xlsx)
+            </button>
+          </div>
+
+          <div class="admin-block">
+            <h4>Acompañamientos grupales (aplican para todos los platos)</h4>
+            <div class="sides-admin-grid">
+              <div class="field">
+                <label for="adminGuarnicion">Guarnición</label>
+                <select id="adminGuarnicion">
+                  <option>Papa Campesina</option>
+                  <option>Papa Francesa</option>
+                  <option>Papa Asada</option>
+                  <option>Puré de Papa</option>
+                  <option>Maduro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="adminCarbohidrato">Carbohidrato</label>
+                <select id="adminCarbohidrato">
+                  <option>Gallo Pinto</option>
+                  <option>Arroz</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="adminEnsalada">Ensalada</label>
+                <select id="adminEnsalada">
+                  <option>Ensalada de Lechuga</option>
+                  <option>Pico de Gallo</option>
+                  <option>Coleslaw</option>
+                  <option>Vegetales</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="saveSidesBtn">Guardar acompañamientos</button>
+          </div>
+
+          <div class="admin-block">
+            <div class="admin-block-head">
+              <h4>Personas confirmadas (<span id="adminCount">0</span> / 19)</h4>
+              <div class="dish-summary-pills" id="dishSummaryPills"></div>
+            </div>
+            <div class="table-scroll">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th>Rifa</th>
+                    <th>Nombre y Apellido</th>
+                    <th>Plato y Preparación</th>
+                    <th>Alergias / Notas</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="rosterTableBody">
+                  <tr><td colspan="5" class="empty-row">Aún no hay confirmaciones registradas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <details class="demo-tools">
+            <summary>Herramientas de prueba y reinicio</summary>
+            <p class="demo-note">Útil para probar el flujo de las 19 personas y revisar el Excel antes de compartir el enlace oficial.</p>
+            <div class="demo-btns">
+              <button type="button" class="btn-ghost-sm" id="fillDemoBtn">Simular 19 confirmaciones de prueba</button>
+              <button type="button" class="btn-danger-sm" id="resetAllBtn">Reiniciar todos los registros</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- TAB 2: Private Raffle Board & Live Draw -->
+        <div id="raffleTab" class="admin-tab-panel hidden">
+          <div class="raffle-board-wrap">
+            <div class="raffle-grid" id="raffleGrid" aria-label="Tablero de números de rifa del 1 al 19"></div>
+
+            <div class="raffle-draw-console">
+              <div class="draw-header">
+                <h3>Tómbola de la Velada</h3>
+                <span class="draw-status" id="drawEligibleBadge">0 de 19 listos</span>
+              </div>
+
+              <div class="draw-stage" id="drawStage">
+                <div class="draw-orb" id="drawOrb">
+                  <span class="draw-orb-num" id="drawOrbNum">?</span>
+                </div>
+                <div class="draw-winner-info">
+                  <span class="draw-winner-label" id="drawWinnerLabel">Listo para sortear</span>
+                  <strong class="draw-winner-name" id="drawWinnerName">Confirma personas para iniciar</strong>
+                  <span class="draw-winner-meta" id="drawWinnerMeta">Los números se asignan al azar sin repetición</span>
+                </div>
+              </div>
+
+              <div class="draw-controls">
+                <input type="text" id="prizeInput" placeholder="Nombre del premio" maxlength="60" aria-label="Nombre del premio" />
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="excludePastWinners" checked />
+                  <span>No repetir ganadores anteriores</span>
+                </label>
+                <button type="button" class="btn-primary" id="spinRaffleBtn">
+                  ✦ Girar tómbola y elegir ganador
+                </button>
+              </div>
+
+              <div class="winners-log" id="winnersLog"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="excel-export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "cena-postventa-2026",
+  "version": "2.0.0",
+  "description": "Invitación interactiva, selección de menú, rifa 1-19 y exportación Excel para Cena de Fin de Año Postventa SINSA 2026",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
