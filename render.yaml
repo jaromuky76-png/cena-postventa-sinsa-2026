@@ -3,9 +3,19 @@ services:
     name: cena-postventa-sinsa-2026
     runtime: node
     plan: free
-    buildCommand: ""
-    startCommand: "node server.js"
-    healthCheckPath: "/api/health"
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cena-postventa-db
+          property: connectionString
+
+databases:
+  - name: cena-postventa-db
+    plan: free
+    databaseName: cenapostventa
+    user: cenapostventa_user

@@ -10,10 +10,43 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'confirmations.json');
 
-// Persistencia opcional gratuita en Upstash Redis REST (recomendado para Render Free)
+// Persistencia opcional en PostgreSQL (Render Free DB vía DATABASE_URL)
+const DATABASE_URL = process.env.DATABASE_URL || '';
+// Persistencia opcional en Upstash Redis REST
 const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL || '';
 const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
 const UPSTASH_KEY = 'cena_postventa_sinsa_2026_state';
+
+let pgPool = null;
+let pgReadyPromise = null;
+
+function getPgPool() {
+  if (!DATABASE_URL) return null;
+  if (!pgPool) {
+    const { Pool } = require('pg');
+    pgPool = new Pool({
+      connectionString: DATABASE_URL,
+      ssl: DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1') ? false : { rejectUnauthorized: false },
+    });
+  }
+  return pgPool;
+}
+
+async function ensurePgTable() {
+  const pool = getPgPool();
+  if (!pool) return null;
+  if (!pgReadyPromise) {
+    pgReadyPromise = pool.query(`
+      CREATE TABLE IF NOT EXISTS cena_state (
+        id INTEGER PRIMARY KEY,
+        payload JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+  }
+  await pgReadyPromise;
+  return pool;
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -72,6 +105,15 @@ function ensureDataFile() {
 }
 
 async function readState() {
+  if (DATABASE_URL) {
+    const pool = await ensurePgTable();
+    const { rows } = await pool.query('SELECT payload FROM cena_state WHERE id = 1');
+    if (rows.length > 0 && rows[0].payload) {
+      return hydrateState(rows[0].payload);
+    }
+    return structuredClone(DEFAULT_STATE);
+  }
+
   if (UPSTASH_URL && UPSTASH_TOKEN) {
     try {
       const res = await fetch(`${UPSTASH_URL}/get/${encodeURIComponent(UPSTASH_KEY)}`, {
@@ -99,6 +141,17 @@ async function readState() {
 }
 
 async function saveState(state) {
+  if (DATABASE_URL) {
+    const pool = await ensurePgTable();
+    await pool.query(
+      `INSERT INTO cena_state (id, payload, updated_at)
+       VALUES (1, $1::jsonb, NOW())
+       ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`,
+      [JSON.stringify(state)]
+    );
+    return;
+  }
+
   if (UPSTASH_URL && UPSTASH_TOKEN) {
     const res = await fetch(`${UPSTASH_URL}/set/${encodeURIComponent(UPSTASH_KEY)}`, {
       method: 'POST',
@@ -352,7 +405,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-if (!UPSTASH_URL) ensureDataFile();
+if (!DATABASE_URL && !UPSTASH_URL) ensureDataFile();
 server.listen(PORT, HOST, () => {
   console.log(`Cena Postventa SINSA 2026 disponible en http://localhost:${PORT}`);
 });
