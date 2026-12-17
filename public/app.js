@@ -835,99 +835,141 @@
   });
 
   // =========================================================================
-  // Continuous Ambient Background Music (Auto-starts & Loops Continuously)
+  // Continuous Ambient Background Music (Zero-Lag Real-Time WebAudio Jazz)
   // =========================================================================
   let audioCtx = null;
-  let musicSource = null;
+  let masterGain = null;
+  let musicFilter = null;
   let userPaused = false;
+  let schedulerTimer = null;
+  let nextMeasureTime = 0;
+  let measureIdx = 0;
+
+  const JAZZ_BEAT = 60 / 76;
+  const JAZZ_CHORDS = [
+    [34, 53, 57, 60, 62],
+    [31, 53, 56, 59, 62],
+    [36, 51, 55, 58, 62],
+    [29, 51, 55, 57, 62],
+    [34, 53, 57, 60, 62],
+    [41, 51, 55, 56, 60],
+    [39, 50, 53, 55, 58],
+    [32, 51, 54, 58, 60],
+    [38, 53, 57, 60, 64],
+    [31, 53, 56, 59, 62],
+    [36, 51, 55, 58, 62],
+    [29, 51, 55, 57, 62],
+    [34, 50, 55, 60, 65],
+    [31, 53, 56, 59, 62],
+    [36, 51, 55, 58, 62],
+    [29, 51, 55, 57, 60],
+  ];
+  const JAZZ_LINES = [
+    [[0.58, 65], [1, 69], [1.6, 72], [2, 74, 1.65]],
+    [[0.58, 72], [1, 71], [2.6, 68], [3, 67]],
+    [[0, 63, 1.5], [1.6, 65], [2, 67], [2.6, 70], [3, 74]],
+    [[0, 72, 1.4], [2, 69], [2.6, 67], [3, 65]],
+    [[0, 62, 2], [2.6, 65], [3, 69]],
+    [[0, 72, 1.3], [1.6, 68], [2, 67], [3, 63]],
+    [[0.6, 62], [1, 65], [1.6, 67], [2, 70, 1.6]],
+    [[0, 72, 1.25], [1.6, 70], [2, 66], [3, 63]],
+    [[0, 65, 1.6], [1.6, 69], [2, 72], [3, 76]],
+    [[0, 74], [0.6, 71], [1, 68, 1.6], [3, 65]],
+    [[0.6, 63], [1, 67], [1.6, 70], [2, 74, 1.5]],
+    [[0, 72, 1.5], [2, 67], [2.6, 69], [3, 65]],
+    [[0, 70, 2.3], [2.6, 67], [3, 65]],
+    [[0, 62, 1.5], [2, 65], [2.6, 68], [3, 71]],
+    [[0, 72, 1.4], [1.6, 70], [2, 67], [3, 63]],
+    [[0, 65], [0.6, 67], [1, 69], [1.6, 72], [2, 70, 1.75]],
+  ];
 
   function ensureAudioCtx() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.38;
+
+      musicFilter = audioCtx.createBiquadFilter();
+      musicFilter.type = 'lowpass';
+      musicFilter.frequency.value = 1450;
+      musicFilter.Q.value = 0.6;
+
+      const delay = audioCtx.createDelay(0.5);
+      delay.delayTime.value = 0.19;
+      const delayFb = audioCtx.createGain();
+      delayFb.gain.value = 0.18;
+      delay.connect(delayFb);
+      delayFb.connect(delay);
+
+      musicFilter.connect(masterGain);
+      musicFilter.connect(delay);
+      delay.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      audioCtx.onstatechange = updateMusicButton;
     }
     return audioCtx;
   }
 
-  function buildJazzBuffer(ctx) {
-    const sr = 24000;
-    const beat = 60 / 78;
-    const N = sr * 48;
-    const out = new Float32Array(N);
-    const tau = Math.PI * 2;
-    let seed = 77;
-    const rand = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 2147483648 - 1;
-    };
+  function scheduleJazzNote(midi, when, beats, peakGain, isBass = false) {
+    if (!audioCtx || !musicFilter) return;
+    const freq = 440 * 2 ** ((midi - 69) / 12);
+    const dur = beats * JAZZ_BEAT;
 
-    function play(note, t, len, amp, bass = false) {
-      const f = 440 * 2 ** ((note - 69) / 12);
-      const s = Math.round(t * beat * sr);
-      const dur = len * beat;
-      for (let i = 0; i < dur * sr; i++) {
-        const x = i / sr;
-        const p = tau * f * x;
-        const release = Math.min(1, (dur - x) / 0.14);
-        const env = (1 - Math.exp(-x / (bass ? 0.008 : 0.016))) * release;
-        const y = bass
-          ? Math.exp(-2.3 * x) * (0.74 * Math.sin(p) + 0.4 * Math.sin(2 * p) + 0.12 * Math.sin(3 * p))
-          : Math.exp(-1.7 * x) * (0.68 * Math.sin(p) + 0.25 * Math.sin(1.0018 * p) + 0.1 * Math.sin(2 * p) * Math.exp(-3 * x));
-        out[(s + i) % N] += env * amp * y;
-      }
-    }
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
 
-    const chords = [
-      [34, 53, 57, 60, 62],
-      [31, 53, 56, 59, 62],
-      [36, 51, 55, 58, 62],
-      [29, 51, 55, 57, 62],
-      [34, 53, 57, 60, 62],
-      [41, 51, 55, 56, 60],
-      [39, 50, 53, 55, 58],
-      [32, 51, 54, 58, 60],
-      [38, 53, 57, 60, 64],
-      [31, 53, 56, 59, 62],
-      [36, 51, 55, 58, 62],
-      [29, 51, 55, 57, 62],
-      [34, 50, 55, 60, 65],
-      [31, 53, 56, 59, 62],
-      [36, 51, 55, 58, 62],
-      [29, 51, 55, 57, 60],
-    ];
-    const lines = [
-      [[0.58, 65], [1, 69], [1.6, 72], [2, 74, 1.65]],
-      [[0.58, 72], [1, 71], [2.6, 68], [3, 67]],
-      [[0, 63, 1.5], [1.6, 65], [2, 67], [2.6, 70], [3, 74]],
-      [[0, 72, 1.4], [2, 69], [2.6, 67], [3, 65]],
-      [[0, 62, 2], [2.6, 65], [3, 69]],
-      [[0, 72, 1.3], [1.6, 68], [2, 67], [3, 63]],
-      [[0.6, 62], [1, 65], [1.6, 67], [2, 70, 1.6]],
-      [[0, 72, 1.25], [1.6, 70], [2, 66], [3, 63]],
-      [[0, 65, 1.6], [1.6, 69], [2, 72], [3, 76]],
-      [[0, 74], [0.6, 71], [1, 68, 1.6], [3, 65]],
-      [[0.6, 63], [1, 67], [1.6, 70], [2, 74, 1.5]],
-      [[0, 72, 1.5], [2, 67], [2.6, 69], [3, 65]],
-      [[0, 70, 2.3], [2.6, 67], [3, 65]],
-      [[0, 62, 1.5], [2, 65], [2.6, 68], [3, 71]],
-      [[0, 72, 1.4], [1.6, 70], [2, 67], [3, 63]],
-      [[0, 65], [0.6, 67], [1, 69], [1.6, 72], [2, 70, 1.75]],
-    ];
+    osc.type = isBass ? 'triangle' : 'sine';
+    osc2.type = isBass ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(freq, when);
+    osc2.frequency.setValueAtTime(isBass ? freq * 0.5 : freq * 2, when);
 
-    chords.forEach(([root, ...notes], m) => {
-      const t = 4 * m;
-      play(root, t, 1.86, 0.2, true);
-      play(root > 35 ? root - 5 : root + 7, t + 2, 1.6, 0.13, true);
-      notes.forEach((n, j) => {
-        play(n, t + 0.028 * j, 1.95, 0.055);
-        play(n, t + 2.58 + 0.019 * j, 1.32, 0.035);
-      });
-      lines[m].forEach(([b, n, d]) => play(n, t + b, d || 0.91, 0.12 + rand() * 0.008));
+    const g2 = audioCtx.createGain();
+    g2.gain.value = isBass ? 0.35 : 0.12;
+
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peakGain, when + (isBass ? 0.015 : 0.028));
+    g.gain.exponentialRampToValueAtTime(peakGain * 0.35, when + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+    osc.connect(g);
+    osc2.connect(g2);
+    g2.connect(g);
+    g.connect(musicFilter);
+
+    osc.start(when);
+    osc2.start(when);
+    osc.stop(when + dur + 0.04);
+    osc2.stop(when + dur + 0.04);
+  }
+
+  function scheduleMeasure(mIdx, startWhen) {
+    const [root, ...notes] = JAZZ_CHORDS[mIdx % JAZZ_CHORDS.length];
+    const line = JAZZ_LINES[mIdx % JAZZ_LINES.length];
+
+    scheduleJazzNote(root, startWhen, 1.85, 0.24, true);
+    scheduleJazzNote(root > 35 ? root - 5 : root + 7, startWhen + 2 * JAZZ_BEAT, 1.6, 0.18, true);
+
+    notes.forEach((n, j) => {
+      scheduleJazzNote(n, startWhen + 0.025 * j * JAZZ_BEAT, 1.9, 0.075);
+      scheduleJazzNote(n, startWhen + (2.58 + 0.018 * j) * JAZZ_BEAT, 1.3, 0.05);
     });
 
-    const buf = ctx.createBuffer(1, N, sr);
-    buf.getChannelData(0).set(out);
-    return buf;
+    line.forEach(([b, n, d]) => {
+      scheduleJazzNote(n, startWhen + b * JAZZ_BEAT, d || 0.9, 0.125);
+    });
+  }
+
+  function pumpJazzScheduler() {
+    if (!audioCtx || audioCtx.state !== 'running' || userPaused) return;
+    const measureDur = 4 * JAZZ_BEAT;
+    while (nextMeasureTime < audioCtx.currentTime + 1.5) {
+      scheduleMeasure(measureIdx, nextMeasureTime);
+      nextMeasureTime += measureDur;
+      measureIdx = (measureIdx + 1) % JAZZ_CHORDS.length;
+    }
   }
 
   function updateMusicButton() {
@@ -941,22 +983,23 @@
     try {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
-      if (!musicSource) {
-        const buf = buildJazzBuffer(ctx);
-        musicSource = ctx.createBufferSource();
-        musicSource.buffer = buf;
-        musicSource.loop = true;
-        const gain = ctx.createGain();
-        gain.gain.value = 0.5;
-        musicSource.connect(gain);
-        gain.connect(ctx.destination);
-        musicSource.start();
-        ctx.onstatechange = updateMusicButton;
-      }
-      if (ctx.state !== 'running') {
-        ctx.resume().then(updateMusicButton).catch(() => {});
-      } else {
+
+      const beginLoop = () => {
+        if (userPaused || ctx.state !== 'running') return;
+        if (nextMeasureTime < ctx.currentTime) {
+          nextMeasureTime = ctx.currentTime + 0.03;
+        }
+        pumpJazzScheduler();
+        if (!schedulerTimer) {
+          schedulerTimer = setInterval(pumpJazzScheduler, 400);
+        }
         updateMusicButton();
+      };
+
+      if (ctx.state !== 'running') {
+        ctx.resume().then(beginLoop).catch(() => {});
+      } else {
+        beginLoop();
       }
     } catch {
       // Ignore audio errors
@@ -971,12 +1014,13 @@
       ctx.suspend().then(updateMusicButton);
     } else {
       userPaused = false;
+      nextMeasureTime = 0;
       startBackgroundMusic();
     }
   });
 
-  // Auto-start continuous music on first interaction anywhere & keep running
-  ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
+  // Desbloquea y arranca la música en < 5ms al primer toque, clic o tecla
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((evt) => {
     document.addEventListener(
       evt,
       (e) => {
